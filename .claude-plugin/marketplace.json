@@ -1,0 +1,31 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "oz",
+  "owner": {
+    "name": "Jason Kama",
+    "url": "https://github.com/kamachameleon54/oz"
+  },
+  "description": "Skills for building and running a hybrid second brain with Claude Code or Codex.",
+  "plugins": [
+    {
+      "name": "oz",
+      "source": "./plugins/oz",
+      "description": "Build or adopt a plain-markdown second brain an agent can read, then keep it useful: hand off unfinished work between sessions and capsule the reasoning behind finished work.",
+      "homepage": "https://github.com/kamachameleon54/oz",
+      "repository": "https://github.com/kamachameleon54/oz",
+      "license": "MIT",
+      "keywords": [
+        "second-brain",
+        "knowledge-base",
+        "agents-md",
+        "obsidian",
+        "codex"
+      ],
+      "category": "productivity",
+      "author": {
+        "name": "Jason Kama",
+        "url": "https://github.com/kamachameleon54"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://code.claude.com/schemas/plugin.json",
+  "name": "oz",
+  "version": "0.1.0",
+  "description": "Build or adopt a hybrid second brain that Claude Code or Codex can read and maintain: a rules file the agent reads first, immutable sources compiled into a linked wiki, project work kept beside the records that produced it, and a corrections register with dated upkeep. Includes handoff and capsule for carrying work between sessions.",
+  "author": {
+    "name": "Jason Kama",
+    "url": "https://github.com/kamachameleon54"
+  },
+  "homepage": "https://github.com/kamachameleon54/oz",
+  "repository": "https://github.com/kamachameleon54/oz",
+  "license": "MIT",
+  "keywords": [
+    "second-brain",
+    "knowledge-base",
+    "agents-md",
+    "obsidian",
+    "codex"
+  ],
+  "skills": "./skills/"
+}
