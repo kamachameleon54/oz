@@ -28,6 +28,8 @@ This folder is <owner>'s second brain for <role / practice>. It holds the backgr
 - Every wiki page starts with frontmatter: `type`, `sources` (paths in `raw/` or elsewhere in this folder), `verified` (date last checked against sources).
 - Link pages with relative markdown links. Keep links pointing at real files.
 - Work products live in the project folder they belong to, beside the notes that produced them.
+- Every settled rule or decision in this file carries its reason and the date it was decided: `<rule> (<reason>; decided YYYY-MM-DD)`. A fresh session reads the line and moves on instead of reopening a question already answered. When a rule changes, rewrite its line with the new reason and date and note the change in `_system/changelog.md`.
+(Rules written at setup carry the setup date and the reason <owner> gave in the interview. Folder-map rows and procedure steps are not rules and need no date.)
 
 ## Ingest (adding a source)
 

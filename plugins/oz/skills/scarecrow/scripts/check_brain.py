@@ -6,7 +6,7 @@ byte-identical copy, enforced by scarecrow/tests/test_vendored_script.py. Edit t
 over the scarecrow one; never edit the copy.
 
 Usage:
-  check_brain.py ROOT                 all checks (M1-M19), exit 1 on any FAIL
+  check_brain.py ROOT                 all checks (M1-M20), exit 1 on any FAIL
   check_brain.py ROOT --structure     structure only (M1-M10): what a fresh brain must pass
   check_brain.py ROOT --record-raw    record checksums of raw/ and projects/*/received/ in raw/.manifest.json
   check_brain.py ROOT --adopt         adopt mode: skip checks that assume a fresh layout
@@ -485,6 +485,29 @@ def corrections_prefilter(root, override):
                     report("M18", "WARN", f"{r}:{i} contains a known-wrong statement: {w}", r, line=i, wrong=w)
 
 
+def uncompiled(root):
+    """Sources in raw/ that no wiki page lists in its sources and the log never names: landed, never ingested."""
+    raw = root / "raw"
+    wiki = root / "wiki"
+    if not raw.is_dir():
+        return
+    cited = ""
+    if wiki.is_dir():
+        for page in wiki.rglob("*.md"):
+            if page.name == "log.md":
+                cited += page.read_text(errors="ignore")
+                continue
+            fm = frontmatter(page.read_text(errors="ignore"))
+            if fm:
+                cited += "\n".join(fm["_lines"])
+    for p in sorted(raw.rglob("*")):
+        if not p.is_file() or p.name in (MANIFEST, "README.md") or p.name.startswith("."):
+            continue
+        if p.name not in cited:
+            r = rel(root, p)
+            report("M20", "WARN", f"{r} is not cited by any wiki page and not in the log; it may never have been ingested", r)
+
+
 def capsules(root):
     for p in walk_md(root):
         if not p.name.endswith("-capsule.md") or immutable(root, p):
@@ -551,6 +574,7 @@ def main():
         folder_drift(root, args.adopt)
         corrections_prefilter(root, args.corrections)
         capsules(root)
+        uncompiled(root)
 
     fails = sum(r["level"] == "FAIL" for r in results)
     warns = sum(r["level"] == "WARN" for r in results)

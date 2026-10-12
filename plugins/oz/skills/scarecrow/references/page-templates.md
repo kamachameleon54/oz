@@ -1,5 +1,7 @@
 # Page and file templates
 
+Contents: Wiki page (`wiki/<kebab-name>.md`) · Index (`wiki/index.md`) · Log (`wiki/log.md`) · Project hub (`projects/<name>/_index.md`) · Project status (`projects/<name>/status.md`) · Open questions (`open-questions.md`, at the root) · Received folder (`projects/<name>/received/README.md`) · Corrections register (`_system/corrections.md`) · Change log (`_system/changelog.md`) · raw/README.md
+
 ## Wiki page (`wiki/<kebab-name>.md`)
 
 ```markdown

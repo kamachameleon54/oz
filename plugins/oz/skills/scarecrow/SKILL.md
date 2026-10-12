@@ -3,8 +3,8 @@ name: scarecrow
 description: "Builds or adopts a second brain that a command-line agent (Claude Code or Codex) can read and maintain: a plain-markdown folder with a rules file the agent reads first, immutable sources compiled into a linked wiki, project work kept beside the records that produced it, and a corrections register with a dated upkeep check. Use whenever someone wants to set up a second brain, an LLM wiki, a Karpathy-style knowledge base, or a notes vault an agent can use, or to make an existing Obsidian vault or notes folder work with Claude Code or Codex. Triggers include \"give my agent a memory\", \"stop re-explaining my work every session\", \"set up AGENTS.md for my notes\". Not for app-hosted memory (ChatGPT or Claude Projects, Notion AI), or for ingesting one source into a brain that already has its own ingest procedure."
 metadata:
   status: draft
-  version: 0.3.0
-  last-updated: 2026-10-08
+  version: 0.4.0
+  last-updated: 2026-10-12
   tags: [second-brain, llm-wiki, knowledge-base, claude-code, codex]
 ---
 
@@ -79,7 +79,7 @@ If the folder is a git repository, or the person agrees to make it one, commit a
 
 ### 3. Write the rules file
 
-Fill `references/agents-md-template.md` from the interview. The rules file is what the agent will obey for months, so make it specific: name the real domains and project folders, the real never-touch list, and the upkeep date. Keep it under about 150 lines; procedure that only matters occasionally can live in a referenced file.
+Fill `references/agents-md-template.md` from the interview. The rules file is what the agent will obey for months, so make it specific: name the real domains and project folders, the real never-touch list, and the upkeep date. Keep it under about 150 lines; procedure that only matters occasionally can live in a referenced file. Every settled rule carries its reason and the date it was decided (template, Conventions); a rule with neither is the one a fresh session reopens.
 
 ### 4. First ingest, together
 
@@ -147,6 +147,9 @@ Python 3.9 or later; `scripts/check_brain.py` uses the standard library only. Th
 - health-check: runs the dated upkeep visit this skill schedules, and owns the check script this skill ships a copy of
 
 ## Changelog
+
+- 0.4.0 (2026-10-12): Decision-reason-date convention. The AGENTS.md template's Conventions section now asks that every settled rule or decision carry its reason and the date it was decided, `<rule> (<reason>; decided YYYY-MM-DD)`, so a fresh session reads the line and moves on instead of reopening it; rules written at setup carry the setup date and the reason the owner gave in the interview. The build step points at it. Health-check 0.2.0 J8 lists rules that lack both. From the Swipe File review of a Breaking Agents reel (2026-10-11): the dated-line practice is the creator's own method, unmeasured; Naur's 1985 Programming as Theory Building supports the framing only.
+- 0.3.1 (2026-10-12): Reference files over 100 lines now open with an inline Contents line listing their sections (release checklist item 14, from Anthropic's skill authoring best practices): `references/page-templates.md`. No behavior change.
 
 - 0.3.0 (2026-10-08): `check_brain.py` is now a copy of the health-check skill's canonical script, enforced by `tests/test_vendored_script.py`. The verify step runs `--structure`, which keeps the build check to structure; the full run adds upkeep checks for health-check. The rules-length warning moved from 200 to 150 lines, matching the template's target.
 - 0.2.0 (2026-10-08): Added a root `open-questions.md` for unknown facts (separate from a project's to-do open items) and a read-only `received/` folder per project for client or stakeholder documents, with `deliverables/` beside it; the check script now records and verifies `received/` files alongside `raw/`. Both ideas came from the no-skill baseline runs in iteration 1.

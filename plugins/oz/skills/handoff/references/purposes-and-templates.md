@@ -2,6 +2,8 @@
 
 This file contains the four handoff purpose templates and the depth modifiers. Apply the template matching the inferred purpose, then adjust section length using the depth modifier.
 
+Contents: the four purposes · Template 1: Continuation · Template 2: Pivot · Template 3: Review · Template 4: Resume · depth modifiers. Every template carries an optional CONNECTORS section for connectors kept off by default.
+
 ## The four purposes
 
 | Purpose | When to use | What changes in structure |
@@ -31,6 +33,9 @@ OPEN QUESTIONS
 FILES AND REFERENCES
 - [path or name]: [what it is and why it matters]
 
+CONNECTORS (only when some are off by default)
+- [connector]: [what the next session uses it for]
+
 NEXT CONCRETE STEP
 [The specific next move, not a vague direction]
 
@@ -55,6 +60,9 @@ WHAT THE NEW TASK NEEDS FROM THE OLD
 
 FILES AND REFERENCES
 - [path or name]: [what it is]
+
+CONNECTORS (only when some are off by default)
+- [connector]: [what the next session uses it for]
 
 DO NOT REDO
 [List anything the next chat might mistakenly try to rebuild]
@@ -82,6 +90,9 @@ KNOWN CONCERNS
 FILES AND REFERENCES
 - [path or name]: [what it is]
 
+CONNECTORS (only when some are off by default)
+- [connector]: [what the next session uses it for]
+
 REVIEW QUESTIONS
 - [specific question for the next chat to answer]
 - [specific question for the next chat to answer]
@@ -107,6 +118,9 @@ WHY I STOPPED
 
 FILES AND REFERENCES
 - [path or name]: [what it is]
+
+CONNECTORS (only when some are off by default)
+- [connector]: [what the next session uses it for]
 
 WHAT I PLANNED TO DO NEXT
 [The next move I had in mind before stopping]
